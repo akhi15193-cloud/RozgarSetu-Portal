@@ -1,0 +1,7 @@
+Changes for Connect (−1):
+- Added src/components/ConnectButton.jsx
+- Added src/components/CommunityConnect.jsx
+- Injected Connect buttons into recruiter candidate views where found: ['src/pages/RecruiterPipeline.jsx', 'src/pages/RecruiterCandidates.jsx', 'src/pages/RecruiterJobsRollup.jsx']
+- Injected CommunityConnect into community pages: ['src/pages/Community.jsx']
+
+Both actions consume 1 credit from the logged-in recruiter using billing.js.

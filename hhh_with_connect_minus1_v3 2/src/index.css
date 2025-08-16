@@ -1,0 +1,109 @@
+*{box-sizing:border-box}body{font-family:ui-sans-serif,system-ui,Arial;margin:0;background:#f6f7fb;color:#111}
+a{text-decoration:none;color:inherit}
+.container-p{max-width:1100px;margin:0 auto;padding:0 16px}
+.h2{font-size:20px;margin:0 0 4px 0}
+.card{background:#fff;border:1px solid #e5e7eb;border-radius:16px}
+.input{border:1px solid #e5e7eb;border-radius:10px;padding:8px 10px;background:#fff}
+.btn{border-radius:999px;border:1px solid #0ea5e9;background:#0ea5e9;color:#fff;padding:8px 14px;cursor:pointer}
+.btn-ghost{border-radius:999px;border:1px solid #e5e7eb;background:#fff;color:#111;padding:8px 12px;cursor:pointer}
+.nav{position:sticky;top:0;background:#ffffffcc;backdrop-filter:saturate(180%) blur(10px);border-bottom:1px solid #e5e7eb}
+.table th,.table td{padding:8px 6px;border-top:1px solid #e5e7eb}
+.boost-pulse{animation:boostPulse 1.2s ease-in-out 0s 3}
+@keyframes boostPulse{0%{box-shadow:0 0 0 0 rgba(234,179,8,.6)}70%{box-shadow:0 0 0 12px rgba(234,179,8,0)}100%{box-shadow:0 0 0 0 rgba(234,179,8,0)}}
+@media print{ nav.nav, .btn, .btn-ghost { display:none !important } .card { box-shadow:none !important } body { background:#fff } #resume-preview{ padding:24px } }
+
+
+/* --- Animated homepage styles --- */
+:root{
+  --brand:#0ea5e9;
+  --brand2:#8b5cf6;
+  --ink:#111;
+}
+
+.section{padding:64px 0}
+.hero{
+  position:relative;
+  overflow:hidden;
+  border-radius:24px;
+  background: radial-gradient(1200px 400px at 10% -10%, rgba(14,165,233,.25), transparent 60%),
+              radial-gradient(900px 500px at 110% 0%, rgba(139,92,246,.25), transparent 60%),
+              linear-gradient(135deg,#f7fbff,#ffffff);
+}
+.hero-grid{display:grid; grid-template-columns:1.2fr .8fr; gap:16px; align-items:center}
+.blob{
+  position:absolute; border-radius:50%; filter:blur(40px); opacity:.5; mix-blend:multiply;
+  animation:float 12s ease-in-out infinite alternate;
+}
+.blob.b1{width:420px;height:420px;left:-100px;top:-80px;background:#a5b4fc}
+.blob.b2{width:380px;height:380px;right:-120px;bottom:-120px;background:#7dd3fc; animation-delay:1.5s}
+@keyframes float{ from{transform:translateY(-10px)} to{transform:translateY(20px)} }
+
+.badge{display:inline-flex;align-items:center;gap:8px;border:1px solid #bae6fd;background:#ecfeff;padding:6px 10px;border-radius:999px;font-size:12px}
+.kbd{border:1px solid #e5e7eb;border-bottom-width:3px;padding:2px 6px;border-radius:6px;background:#fff;font-weight:600}
+
+.hero-demo{background:#fff;border:1px solid #e5e7eb;border-radius:16px; padding:12px; box-shadow:0 10px 30px rgba(14,165,233,.08)}
+.hero-demo{background:var(--card); border:1px solid var(--border); border-radius:16px; padding:12px; box-shadow:0 10px 30px rgba(14,165,233,.08)}
+.hero-inputs{display:grid; grid-template-columns:2fr 1.2fr auto; gap:8px}
+.pill{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--border);background:var(--card);border-radius:999px;padding:6px 10px;font-size:12px}
+.pill b{color:var(--brand)}
+
+/* Use CSS variables for card components so dark mode is readable */
+.feature,
+.hero-demo,
+.pill,
+.logo-chip,
+.quote,
+.cta,
+.badge,
+.quote,
+.hero-inputs .input,
+.hero-inputs .select {
+  background: var(--card);
+  border-color: var(--border);
+  color: var(--ink);
+}
+
+.feature-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:12px}
+.feature{padding:16px; border-radius:16px; border:1px solid var(--border); background:var(--card); position:relative; overflow:hidden}
+.feature:hover{transform:translateY(-2px); box-shadow:0 10px 25px rgba(0,0,0,.06); transition:.25s}
+.feature .dot{position:absolute; width:180px; height:180px; border-radius:50%; background:radial-gradient(circle at 30% 30%, rgba(14,165,233,.15), transparent 60%); right:-60px; top:-60px}
+
+.marquee{display:flex; overflow:hidden; gap:24px; mask-image:linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);}
+.marquee .track{display:flex; gap:24px; animation:scroll 22s linear infinite}
+.logo-chip{border:1px solid var(--border); border-radius:12px; padding:8px 12px; background:var(--card)}
+@keyframes scroll { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+
+.testi{display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px}
+.quote{background:var(--card); border:1px solid var(--border); border-radius:16px;padding:14px; position:relative}
+.quote:before{content:'“'; position:absolute; left:10px; top:-14px; font-size:60px; color:#e5e7eb}
+
+.cta{background:linear-gradient(135deg,rgba(14,165,233,.12),rgba(139,92,246,.12)); border:1px solid var(--border); border-radius:16px; padding:18px}
+
+@media (max-width: 900px){
+  .hero-grid{grid-template-columns:1fr}
+  .feature-grid{grid-template-columns:1fr}
+  .testi{grid-template-columns:1fr}
+}
+
+
+/* --- Dark mode and reveals --- */
+:root { --bg:#f6f7fb; --card:#fff; --ink:#111; --muted:#6b7280; --border:#e5e7eb; }
+/*
+  Dark theme variables are adjusted for readability. The card color is
+  slightly lighter and ink color brighter to improve contrast on
+  premium cards and list items.
+*/
+:root.dark { --bg:#0b1220; --card:#152238; --ink:#f1f5f9; --muted:#94a3b8; --border:#1e293b; }
+
+body{ background:var(--bg); color:var(--ink); }
+.card{ background:var(--card); border-color:var(--border); }
+.input{ background:var(--card); border-color:var(--border); color:var(--ink) }
+.btn-ghost{ background:var(--card); border-color:var(--border); color:var(--ink) }
+.table th,.table td{ border-top-color:var(--border) }
+
+/* Reveal on scroll */
+.reveal{opacity:0; transform:translateY(12px); transition:opacity .6s ease, transform .6s ease}
+.reveal.in{opacity:1; transform:translateY(0)}
+
+/* Subtle hover tilt for cards */
+.tilt:hover{ transform: perspective(600px) rotateX(2deg) rotateY(-2deg); transition:.2s }
